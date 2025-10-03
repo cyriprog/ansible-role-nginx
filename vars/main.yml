@@ -22,6 +22,8 @@ nginx_state: "{{ nginx_state_vals[nginx_setup] | default(nginx_state_vals[nginx_
 # Set the nginx_platforms check to opensource or plus
 nginx_distributions: "{{ (nginx_type == 'opensource') | ternary(nginx_supported_distributions, nginx_plus_supported_distributions) }}"
 
+nginx_architecture: "{{ ansible_architecture }}"
+
 # Supported NGINX Open Source distributions
 # https://nginx.org/en/docs/install.html
 nginx_supported_distributions:

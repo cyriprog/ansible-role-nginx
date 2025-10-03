@@ -7,7 +7,20 @@
     mode: "0644"
     state: "{{ (nginx_state == 'uninstall') | ternary('absent', 'present') }}"
   loop: "{{ nginx_repository | default(nginx_default_repository_debian) }}"
-  when: nginx_manage_repo | bool
+  when:
+    - nginx_manage_repo | bool
+    - ansible_facts['distribution_major_version'] is version('13', '<')
+
+- name: (Debian/Ubuntu) {{ (nginx_setup == 'uninstall') | ternary('Remove', 'Configure') }} NGINX repository
+  template:
+    src: apt/nginx.sources.j2
+    dest: /etc/apt/sources.list.d/nginx.sources
+    owner: root
+    group: root
+    mode: '0644'
+  when:
+    - nginx_manage_repo | bool
+    - ansible_facts['distribution_major_version'] is version('13', '>=')
 
 - name: (Debian/Ubuntu) {{ (nginx_setup == 'uninstall') | ternary('Unpin', 'Pin') }} NGINX repository
   ansible.builtin.blockinfile:

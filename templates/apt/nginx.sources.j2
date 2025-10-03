@@ -1,0 +1,6 @@
+{{ (nginx_state == 'uninstall') | ternary('#', '') }}Types: deb deb-src
+{{ (nginx_state == 'uninstall') | ternary('#', '') }}URIs: https://nginx.org/packages/mainline/debian/
+{{ (nginx_state == 'uninstall') | ternary('#', '') }}Suites: {{ ansible_facts['distribution_release'] }}
+{{ (nginx_state == 'uninstall') | ternary('#', '') }}Components: nginx
+{{ (nginx_state == 'uninstall') | ternary('#', '') }}Signed-By: /usr/share/keyrings/nginx-archive-keyring.asc
+#{{ (nginx_state == 'uninstall') | ternary('#', '') }}Architectures: {{ nginx_architecture }}
